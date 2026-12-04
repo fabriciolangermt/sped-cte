@@ -636,9 +636,10 @@ class MakeCTe
                     $this->dom->appChild($this->IBSCBS, $this->gEstornoCred, 'Falta tag "IBSCBS"');
                 }
                 $this->dom->appChild($this->imp, $this->IBSCBS, 'Falta tag "imp"');
-                if (isset($this->vTotDFe)) {
-                    $this->dom->appChild($this->imp, $this->vTotDFe, 'Falta tag "imp"');
-                }
+            }
+            // vTotDFe não depende do grupo IBSCBS: NT 2026.004 (RV 531) compara vRec com vTotDFe
+            if (isset($this->vTotDFe)) {
+                $this->dom->appChild($this->imp, $this->vTotDFe, 'Falta tag "imp"');
             }
         }
         $this->dom->appChild($this->infCte, $this->imp, 'Falta tag "imp"');
